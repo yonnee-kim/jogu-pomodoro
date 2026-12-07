@@ -61,6 +61,18 @@ LiveActivityAction parseLiveActivityAction(String name) {
   }
 }
 
+/// 네이티브 'alarmkitAuthState' 응답을 허용 여부로 변환. 미결정·알 수 없는 값은 null.
+bool? parseAlarmKitAuthState(String? state) {
+  switch (state) {
+    case 'authorized':
+      return true;
+    case 'denied':
+      return false;
+    default:
+      return null;
+  }
+}
+
 /// Swift Intent가 남긴 동기화 스냅샷을 Dart 타이머 상태 변화로 해석한다.
 ReconcileResult reconcileFromSync({
   required LiveActivityAction action,

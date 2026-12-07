@@ -112,6 +112,8 @@ class DataProvider with ChangeNotifier {
             isStarted = false;
             LiveActivityService.instance.end(natural: true);
             timer.cancel();
+            // 백그라운드 복귀 직후처럼 이번 tick에 초 감소 알림이 없으면 재생 버튼이 갱신되지 않는다.
+            notifyListeners();
           }
         },
       );

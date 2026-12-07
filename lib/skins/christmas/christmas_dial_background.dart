@@ -7,6 +7,9 @@ import 'package:joguman_pomodoro/skins/school/school_lane_painter.dart';
 /// 0.5초 분량 미만은 0분으로 본다.
 const double _zeroStripeMinAngle = pi / 3600;
 
+/// 링 외곽선은 880 캔버스(=dialSize)를 몇 px 넘어서, 링만 같은 중심의 900 캔버스로 추출했다.
+const double _ringCanvasScale = 900 / 880;
+
 /// 빨간 링 위에 흰 줄무늬(남은 시간 구간만)와 가운데 공룡을 겹치는 위젯.
 /// 모든 레이어는 같은 캔버스·같은 중심으로 추출되어 겹치기만 하면 정렬된다.
 class ChristmasDialBackground extends StatelessWidget {
@@ -26,8 +29,13 @@ class ChristmasDialBackground extends StatelessWidget {
       height: dialSize,
       child: Stack(
         alignment: Alignment.center,
+        clipBehavior: Clip.none,
         children: [
-          Image.asset('assets/img/christmas/ring.png', width: dialSize),
+          OverflowBox(
+            maxWidth: dialSize * _ringCanvasScale,
+            maxHeight: dialSize * _ringCanvasScale,
+            child: Image.asset('assets/img/christmas/ring.png', width: dialSize * _ringCanvasScale),
+          ),
           ClipPath(
             clipper: ArcSectorClipper(angle: angle),
             child: Image.asset('assets/img/christmas/stripes.png', width: dialSize),

@@ -127,4 +127,20 @@ void main() {
       expect(payload, {'remainingSeconds': 2700, 'label': '타이머'});
     });
   });
+
+  group('parseAlarmKitAuthState', () {
+    test('authorized는 허용(true)', () {
+      expect(parseAlarmKitAuthState('authorized'), isTrue);
+    });
+
+    test('denied는 거부(false)', () {
+      expect(parseAlarmKitAuthState('denied'), isFalse);
+    });
+
+    test('미결정이나 알 수 없는 값은 null (첫 타이머 시작 때 시스템이 묻는다)', () {
+      expect(parseAlarmKitAuthState('notDetermined'), isNull);
+      expect(parseAlarmKitAuthState(null), isNull);
+      expect(parseAlarmKitAuthState('unavailable'), isNull);
+    });
+  });
 }
