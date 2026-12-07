@@ -55,18 +55,29 @@ void main() {
       }
     });
 
-    test('설정에서 켤 항목 이름을 경우에 맞게 안내한다', () {
+    test('설정 앱의 항목 이름(알림, 알람)을 경우에 맞게 안내한다', () {
       expect(permissionGuideText(PermissionGuideKind.notification, 'ko').body, contains("'알림'"));
-      expect(permissionGuideText(PermissionGuideKind.notification, 'ko').body, isNot(contains('알람 및 타이머')));
-      expect(permissionGuideText(PermissionGuideKind.alarmKit, 'ko').body, contains("'알람 및 타이머'"));
+      expect(permissionGuideText(PermissionGuideKind.notification, 'ko').body, isNot(contains("'알람'")));
+      expect(permissionGuideText(PermissionGuideKind.alarmKit, 'ko').body, contains("'알람'"));
       expect(permissionGuideText(PermissionGuideKind.both, 'ko').body,
-          allOf(contains("'알림'"), contains("'알람 및 타이머'")));
+          allOf(contains("'알림'"), contains("'알람'")));
+      for (final kind in PermissionGuideKind.values) {
+        expect(permissionGuideText(kind, 'ko').body, isNot(contains('알람 및 타이머')));
+      }
 
       expect(permissionGuideText(PermissionGuideKind.notification, 'en').body, contains('Notifications'));
-      expect(permissionGuideText(PermissionGuideKind.notification, 'en').body, isNot(contains('Alarms & Timers')));
-      expect(permissionGuideText(PermissionGuideKind.alarmKit, 'en').body, contains('Alarms & Timers'));
+      expect(permissionGuideText(PermissionGuideKind.notification, 'en').body, isNot(contains('Alarms')));
+      expect(permissionGuideText(PermissionGuideKind.alarmKit, 'en').body, contains('Alarms'));
       expect(permissionGuideText(PermissionGuideKind.both, 'en').body,
-          allOf(contains('Notifications'), contains('Alarms & Timers')));
+          allOf(contains('Notifications'), contains('Alarms')));
+      for (final kind in PermissionGuideKind.values) {
+        expect(permissionGuideText(kind, 'en').body, isNot(contains('Timers')));
+      }
+    });
+
+    test('AlarmKit 안내는 잠금 상태에서도 알람이 울린다는 점을 알린다', () {
+      expect(permissionGuideText(PermissionGuideKind.alarmKit, 'ko').body, contains('잠겨 있어도'));
+      expect(permissionGuideText(PermissionGuideKind.alarmKit, 'en').body, contains('locked'));
     });
   });
 }

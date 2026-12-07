@@ -9,8 +9,11 @@ Future<void> _pumpOpener(
   required PermissionGuideKind kind,
   required String languageCode,
   required void Function(bool) onResult,
+  TargetPlatform? platform,
 }) async {
   await tester.pumpWidget(MaterialApp(
+    // 앱처럼 테마를 따로 지정하지 않는다 (Material 3 기본 primary = 보라).
+    theme: ThemeData(platform: platform),
     home: Builder(
       builder: (context) => TextButton(
         onPressed: () async =>
@@ -54,5 +57,19 @@ void main() {
       expect(result, isFalse);
       expect(find.text('Close'), findsNothing);
     });
+
+    for (final platform in [TargetPlatform.iOS, TargetPlatform.android]) {
+      testWidgets('버튼 글자색은 앱 테마(보라)가 아니라 iOS 기본 파란색 (${platform.name})', (tester) async {
+        await _pumpOpener(tester,
+            kind: PermissionGuideKind.alarmKit, languageCode: 'ko', onResult: (_) {}, platform: platform);
+        for (final label in ['설정 열기', '닫기']) {
+          final rich = tester.widget<RichText>(find.descendant(of: find.text(label), matching: find.byType(RichText)).first);
+          expect(rich.text.style?.color?.toARGB32(), _systemBlueLight, reason: label);
+        }
+      });
+    }
   });
 }
+
+/// CupertinoColors.systemBlue의 라이트 모드 값.
+const _systemBlueLight = 0xFF007AFF;

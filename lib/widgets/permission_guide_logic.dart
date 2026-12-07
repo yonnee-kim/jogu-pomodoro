@@ -52,15 +52,15 @@ PermissionGuideText permissionGuideText(PermissionGuideKind kind, String languag
       return ko
           ? const PermissionGuideText(
               title: '알람이 꺼져 있어요',
-              body: "'알람 및 타이머'를 허용하면 무음·집중 모드에서도 타이머 종료 알람이 울려요.\n"
-                  "지금은 일반 알림으로만 알려드려요. 설정에서 '알람 및 타이머'를 켜 주세요.",
+              body: "'알람'을 허용하면 화면이 잠겨 있어도 타이머가 끝날 때 알람이 울려요.\n"
+                  "지금은 일반 알림으로만 알려드려요. 설정에서 '알람'을 켜 주세요.",
               openSettings: '설정 열기',
               close: '닫기',
             )
           : const PermissionGuideText(
               title: 'Alarms are off',
-              body: 'Allow Alarms & Timers so the timer alarm rings even in Silent mode or a Focus.\n'
-                  "For now you'll only get a regular notification. Turn on Alarms & Timers in Settings.",
+              body: 'Allow Alarms so the alarm rings when your timer ends, even when your iPhone is locked.\n'
+                  "For now you'll only get a regular notification. Turn on Alarms in Settings.",
               openSettings: 'Open Settings',
               close: 'Close',
             );
@@ -68,14 +68,14 @@ PermissionGuideText permissionGuideText(PermissionGuideKind kind, String languag
       return ko
           ? const PermissionGuideText(
               title: '알림과 알람이 꺼져 있어요',
-              body: "지금은 타이머가 끝나도 알려드릴 수 없어요.\n설정에서 '알림'과 '알람 및 타이머'를 켜 주세요.",
+              body: "지금은 타이머가 끝나도 알려드릴 수 없어요.\n설정에서 '알림'과 '알람'을 켜 주세요.",
               openSettings: '설정 열기',
               close: '닫기',
             )
           : const PermissionGuideText(
               title: 'Notifications and alarms are off',
               body: "We can't let you know when your timer ends.\n"
-                  'Turn on Notifications and Alarms & Timers in Settings.',
+                  'Turn on Notifications and Alarms in Settings.',
               openSettings: 'Open Settings',
               close: 'Close',
             );
