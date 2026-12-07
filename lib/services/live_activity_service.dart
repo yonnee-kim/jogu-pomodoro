@@ -29,6 +29,20 @@ class LiveActivityService {
 
   bool get _alarmkitMode => _alarmkitAvailable && _alarmkitAuthorized == true;
 
+  /// AlarmKit을 쓸 수 있는 기기에서 사용자가 권한을 거부한 상태.
+  bool get alarmKitDenied => _alarmkitAvailable && _alarmkitAuthorized == false;
+
+  /// 설정 앱에서 바뀌었을 수 있는 AlarmKit 권한을 다시 읽는다 (앱 복귀 시 호출).
+  Future<void> refreshAlarmKitAuth() async {
+    if (!Platform.isIOS || !_alarmkitAvailable) return;
+    try {
+      _alarmkitAuthorized = parseAlarmKitAuthState(
+          await _syncChannel.invokeMethod<String>('alarmkitAuthState'));
+    } catch (e) {
+      debugPrint('[LA] AlarmKit 상태 조회 실패: $e');
+    }
+  }
+
   Future<void> init() async {
     if (!Platform.isIOS) return; // Android는 사전 초기화 불필요(상태는 네이티브 prefs가 소유)
     try {
@@ -40,15 +54,10 @@ class LiveActivityService {
     try {
       _alarmkitAvailable =
           await _syncChannel.invokeMethod<bool>('alarmkitAvailable') ?? false;
-      if (_alarmkitAvailable) {
-        final state =
-            await _syncChannel.invokeMethod<String>('alarmkitAuthState');
-        if (state == 'authorized') _alarmkitAuthorized = true;
-        if (state == 'denied') _alarmkitAuthorized = false;
-      }
     } catch (e) {
       debugPrint('[LA] AlarmKit 상태 조회 실패: $e');
     }
+    await refreshAlarmKitAuth();
     // _activityId는 프로세스 메모리에만 있어 재시작 시 null로 초기화된다.
     // Live Activity 자체는 앱 종료 후에도 살아남으므로, 기존 활동을 입양하지 않으면
     // startOrUpdateRunning이 중복 활동을 만들고 end()/updatePaused가 no-op이 된다.

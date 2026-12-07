@@ -14,6 +14,8 @@ import 'package:joguman_pomodoro/providers/data_provider.dart';
 import 'package:joguman_pomodoro/providers/theme_provider.dart';
 import 'package:joguman_pomodoro/services/live_activity_service.dart';
 import 'package:joguman_pomodoro/services/live_activity_payload.dart';
+import 'package:joguman_pomodoro/widgets/permission_guide_dialog.dart';
+import 'package:joguman_pomodoro/widgets/permission_guide_logic.dart';
 import 'package:joguman_pomodoro/widgets/pomodoro_cast.dart';
 import 'package:joguman_pomodoro/widgets/timer_widget.dart';
 import 'package:just_audio/just_audio.dart';
@@ -45,6 +47,7 @@ class HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   NeverScrollableScrollPhysics? pageScrollPhysics =
       const NeverScrollableScrollPhysics();
   bool isGranted = false;
+  bool alarmKitDenied = false;
   bool isLongPressed = false;
   bool isLoaded = false;
   bool isComplete = false;
@@ -72,6 +75,7 @@ class HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       // (iOS는 main.dart 초기화에서 이미 요청하므로 건드리지 않음. scheduleExactAlarm 등은 종 버튼 UX로 유지.)
       isGranted = (await Permission.notification.request()).isGranted;
     }
+    alarmKitDenied = LiveActivityService.instance.alarmKitDenied;
     WidgetsBinding.instance.addPostFrameCallback(
       (_) async {
         final skin = context.read<ThemeProvider>().currentSkin;
@@ -124,11 +128,42 @@ class HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       WidgetsBinding.instance.addPostFrameCallback((_) async {
         await precacheImages(context, skin);
       });
-      if (isGranted != await Permission.notification.isGranted) {
-        isGranted = await Permission.notification.isGranted;
-        setState(() {});
-      }
+      await _refreshPermissionState();
     }
+  }
+
+  /// 설정 앱이나 권한 팝업에서 바뀌었을 수 있는 알림·AlarmKit 권한을 다시 읽어
+  /// 우측 상단 안내 버튼 표시를 갱신한다.
+  Future<void> _refreshPermissionState() async {
+    final granted = await Permission.notification.isGranted;
+    await LiveActivityService.instance.refreshAlarmKitAuth();
+    final denied = LiveActivityService.instance.alarmKitDenied;
+    if (!mounted || (granted == isGranted && denied == alarmKitDenied)) return;
+    setState(() {
+      isGranted = granted;
+      alarmKitDenied = denied;
+    });
+  }
+
+  PermissionGuideKind? get _permissionGuideKind =>
+      permissionGuideKind(notificationGranted: isGranted, alarmKitDenied: alarmKitDenied);
+
+  Future<void> _onPermissionButtonPressed() async {
+    final kind = _permissionGuideKind;
+    if (kind == null) return;
+    final confirmed = await showPermissionGuideDialog(
+      context,
+      kind: kind,
+      languageCode: WidgetsBinding.instance.platformDispatcher.locale.languageCode,
+    );
+    if (!confirmed) return;
+    if (kind == PermissionGuideKind.notification) {
+      await getPermissionWithNotification();
+    } else {
+      // AlarmKit은 한 번 거부하면 다시 물을 수 없어 설정 앱에서만 켤 수 있다.
+      await openAppSettings();
+    }
+    await _refreshPermissionState();
   }
 
   @override
@@ -290,9 +325,7 @@ class HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             style: IconButton.styleFrom(
               backgroundColor: Colors.white.withAlpha(200),
             ),
-            onPressed: () async {
-              await getPermissionWithNotification();
-            },
+            onPressed: _onPermissionButtonPressed,
             icon: const Icon(Icons.notifications,
                 color: Color.fromARGB(255, 149, 149, 149), size: 30),
           )
@@ -351,7 +384,7 @@ class HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           child: BottomButtonWidet(
               landscape: true, buttonSize: buttonSize, buttonGap: buttonGap),
         ),
-        if (!isGranted)
+        if (_permissionGuideKind != null)
           SafeArea(
             child: Align(
                 alignment: Alignment.topRight, child: _notificationButton()),
@@ -405,7 +438,7 @@ class HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                     const Spacer(flex: 7),
                   ],
                 ),
-                if (!isGranted) _notificationButton(),
+                if (_permissionGuideKind != null) _notificationButton(),
               ],
             ),
           ),
