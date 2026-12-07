@@ -3,13 +3,20 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:joguman_pomodoro/skins/christmas/christmas_dial_background.dart';
 import 'package:joguman_pomodoro/skins/school/school_lane_painter.dart';
 
-Future<void> _pump(WidgetTester tester) {
+Future<void> _pump(WidgetTester tester, {double angle = 1.5}) {
   return tester.pumpWidget(
-    const MaterialApp(
-      home: Center(child: ChristmasDialBackground(dialSize: 300, angle: 1.5)),
+    MaterialApp(
+      home: Center(child: ChristmasDialBackground(dialSize: 300, angle: angle)),
     ),
   );
 }
+
+List<String> _assetNames(WidgetTester tester, Finder finder) => tester
+    .widgetList<Image>(finder)
+    .map((i) => (i.image as AssetImage).assetName)
+    .toList();
+
+const _zeroStripe = 'assets/img/christmas/stripe_zero.png';
 
 void main() {
   group('ChristmasDialBackground', () {
@@ -19,21 +26,27 @@ void main() {
       expect((clip.clipper! as ArcSectorClipper).angle, 1.5);
     });
 
-    testWidgets('링 → 줄무늬 → 가운데 순서로 쌓인다', (tester) async {
+    testWidgets('링 → 줄무늬 → 0분 줄무늬 → 가운데 순서로 쌓인다', (tester) async {
       await _pump(tester);
-      final names = tester
-          .widgetList<Image>(find.byType(Image))
-          .map((i) => (i.image as AssetImage).assetName)
-          .toList();
-      expect(names, [
+      expect(_assetNames(tester, find.byType(Image)), [
         'assets/img/christmas/ring.png',
         'assets/img/christmas/stripes.png',
+        _zeroStripe,
         'assets/img/christmas/center.png',
       ]);
+    });
+
+    testWidgets('각도로 자르는 건 줄무늬뿐, 0분 줄무늬는 통째로', (tester) async {
+      await _pump(tester);
       expect(
-        find.descendant(of: find.byType(ClipPath), matching: find.byType(Image)),
-        findsOneWidget,
+        _assetNames(tester, find.descendant(of: find.byType(ClipPath), matching: find.byType(Image))),
+        ['assets/img/christmas/stripes.png'],
       );
+    });
+
+    testWidgets('남은 시간 0이면 0분 줄무늬 숨김 (별 팔 사이로 삐져나오지 않게)', (tester) async {
+      await _pump(tester, angle: 0);
+      expect(_assetNames(tester, find.byType(Image)), isNot(contains(_zeroStripe)));
     });
 
     testWidgets('모든 레이어 폭 = dialSize', (tester) async {

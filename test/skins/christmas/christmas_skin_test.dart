@@ -57,11 +57,12 @@ void main() {
       expect(c.numberTintColor, isNull);
     });
 
-    test('에셋 7개 precache, GIF 없음', () {
+    test('에셋 8개 precache, GIF 없음', () {
       expect(c.precacheImagePaths.toSet(), {
         '$_dir/chrono.png',
         '$_dir/ring.png',
         '$_dir/stripes.png',
+        '$_dir/stripe_zero.png',
         '$_dir/center.png',
         '$_dir/star.png',
         '$_dir/background.png',

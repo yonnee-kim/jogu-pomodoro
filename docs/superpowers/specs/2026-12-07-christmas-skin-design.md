@@ -11,7 +11,7 @@
 - 빨간 링의 흰 줄무늬는 남은 시간 구간(12시부터 시계 방향으로 현재 각도까지)에만 표시. 지난 구간은 빨강만, 0분이면 전체 빨강
 - 분침 끝(foot)은 별. 회전해도 똑바로 선다 (원본 45분·60분 아트보드 모두 똑바름)
 - 애니메이션 없음. 가운데는 산타모자 공룡 정지 이미지
-- 12시 위치 줄무늬는 제외 (원본 45:00·60:00 어디에도 보이지 않음, 사용자 결정)
+- 12시(0분) 위치 줄무늬는 각도로 자르지 않고 통째로, 남은 시간 > 0일 때만 표시. 12시 선에 걸쳐 있어 0분일 때 별(foot) 팔 사이로 삐져나오므로 숨김 (사용자 결정, 처음엔 제외했다가 가로 원본에 있어 되살림)
 
 ## 비목표
 
@@ -37,7 +37,8 @@
 
 - `chrono.png` 1180² - 5분 눈금+숫자. 공용 chrono와 같은 크기·배치, 다이얼 중심 기준
 - `ring.png` 880² - 빨강+검정 테두리, 줄무늬 없음
-- `stripes.png` 880² - 흰 줄무늬 11개. 링 면으로 클리핑, 테두리 영역은 비움 (링 위에 얹어도 테두리 보존)
+- `stripes.png` 880² - 흰 줄무늬 11개(12시 것 제외). 링 면으로 클리핑, 테두리 영역은 비움 (링 위에 얹어도 테두리 보존)
+- `stripe_zero.png` 880² - 12시(0분) 줄무늬 1개, 같은 방식으로 마스킹
 - `center.png` 880² - 흰 원판, 공룡·모자·눈 자국(원판으로 클리핑), 안쪽 테두리, 테두리 위로 걸친 꼬리
 - `star.png` 156² - 별
 - `background.png` 1320×2868, `background_landscape.png` 2868×1320 - button/phone 레이어 제외
@@ -54,8 +55,8 @@
   - `backgroundBuilder` → `background.png` cover (SafeArea 밖 전체 화면, 상태바 뒤까지)
   - `landscapeBackgroundBuilder` → `background_landscape.png` cover
   - `backgroundColor` 흰색, `numberTintColor` null, 버튼 에셋 null(공용)
-  - `precacheImagePaths` = 위 에셋 7개
-- `lib/skins/christmas/christmas_dial_background.dart` - Stack: `ring.png` → `ClipPath(ArcSectorClipper(angle), stripes.png)` → `center.png`, 모두 폭 `dialSize`
+  - `precacheImagePaths` = 위 에셋 8개
+- `lib/skins/christmas/christmas_dial_background.dart` - Stack: `ring.png` → `ClipPath(ArcSectorClipper(angle), stripes.png)` → (`angle > 0`일 때) `stripe_zero.png` → `center.png`, 모두 폭 `dialSize`
 - `ArcSectorClipper`·`EmptyPainter`는 `school_lane_painter.dart`에서 import (이동하지 않음)
 - `ArcSectorClipper` 수정: 각도가 정확히 2π(60분)면 arcTo 시작·끝점이 같아 빈 경로가 되어 줄무늬가 전부 사라짐 → 2π 이상이면 전체 영역 반환. school의 60분 노란 점선 소실도 같이 해결 (계획 수립 중 발견)
 - `skin_registry.dart` 맨 끝 등록, `pubspec.yaml` assets에 `assets/img/christmas/` 추가
@@ -64,8 +65,8 @@
 ## 테스트·검증
 
 - `test/models/skin_config_test.dart` 스킨 개수 3 → 4
-- `test/skins/christmas/christmas_skin_test.dart` - 설정값 회귀(id, foot 에셋·비회전, chrono, 배경 builder 존재, precache 7개)
-- `ChristmasDialBackground` 위젯 테스트 - 주어진 angle이 `ArcSectorClipper`로 전달되는지
+- `test/skins/christmas/christmas_skin_test.dart` - 설정값 회귀(id, foot 에셋·비회전, chrono, 배경 builder 존재, precache 8개)
+- `ChristmasDialBackground` 위젯 테스트 - angle이 `ArcSectorClipper`로 전달, 각도로 자르는 건 stripes뿐, angle 0이면 stripe_zero 숨김
 - 에셋 존재 검사는 기존 `asset_paths_test.dart`가 자동 커버
 - `flutter analyze`, `flutter test`
 - 시뮬레이터: iPhone Pro Max·iPhone 16·iPhone SE 세로, 1기종 가로. 0분·45분·60분 화면을 원본과 비교

@@ -26,6 +26,9 @@ class ChristmasDialBackground extends StatelessWidget {
             clipper: ArcSectorClipper(angle: angle),
             child: Image.asset('assets/img/christmas/stripes.png', width: dialSize),
           ),
+          // 12시 선에 걸친 줄무늬는 각도로 자르면 반쪽이 되므로 통째로 그린다.
+          // 0분이면 별(foot) 팔 사이로 삐져나와 숨긴다.
+          if (angle > 0) Image.asset('assets/img/christmas/stripe_zero.png', width: dialSize),
           // 공룡 꼬리가 안쪽 테두리 위로 걸쳐야 해서 링과 같은 레이어에 둔다.
           Image.asset('assets/img/christmas/center.png', width: dialSize),
         ],

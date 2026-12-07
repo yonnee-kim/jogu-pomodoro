@@ -42,6 +42,7 @@ final christmasSkinConfig = SkinConfig(
     'assets/img/christmas/chrono.png',
     'assets/img/christmas/ring.png',
     'assets/img/christmas/stripes.png',
+    'assets/img/christmas/stripe_zero.png',
     'assets/img/christmas/center.png',
     'assets/img/christmas/star.png',
     'assets/img/christmas/background.png',
