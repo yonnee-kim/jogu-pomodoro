@@ -11,7 +11,7 @@
 - 빨간 링의 흰 줄무늬는 남은 시간 구간(12시부터 시계 방향으로 현재 각도까지)에만 표시. 지난 구간은 빨강만, 0분이면 전체 빨강
 - 분침 끝(foot)은 별. 회전해도 똑바로 선다 (원본 45분·60분 아트보드 모두 똑바름)
 - 애니메이션 없음. 가운데는 산타모자 공룡 정지 이미지
-- 12시(0분) 위치 줄무늬는 각도로 자르지 않고 통째로, 남은 시간 > 0일 때만 표시. 12시 선에 걸쳐 있어 0분일 때 별(foot) 팔 사이로 삐져나오므로 숨김 (사용자 결정, 처음엔 제외했다가 가로 원본에 있어 되살림)
+- 12시(0분) 위치 줄무늬는 각도로 자르지 않고 통째로, 남은 시간 > 0일 때만 표시(카운트다운 각도 잔차 때문에 0.5초 분량 미만은 0으로 봄). 12시 선에 걸쳐 있어 0분일 때 별(foot) 팔 사이로 삐져나오므로 숨김 (사용자 결정, 처음엔 제외했다가 가로 원본에 있어 되살림)
 
 ## 비목표
 
@@ -56,7 +56,7 @@
   - `landscapeBackgroundBuilder` → `background_landscape.png` cover
   - `backgroundColor` 흰색, `numberTintColor` null, 버튼 에셋 null(공용)
   - `precacheImagePaths` = 위 에셋 8개
-- `lib/skins/christmas/christmas_dial_background.dart` - Stack: `ring.png` → `ClipPath(ArcSectorClipper(angle), stripes.png)` → (`angle > 0`일 때) `stripe_zero.png` → `center.png`, 모두 폭 `dialSize`
+- `lib/skins/christmas/christmas_dial_background.dart` - Stack: `ring.png` → `ClipPath(ArcSectorClipper(angle), stripes.png)` → (`angle >= pi / 3600`, 즉 0.5초 분량 이상일 때) `stripe_zero.png` → `center.png`, 모두 폭 `dialSize`
 - `ArcSectorClipper`·`EmptyPainter`는 `school_lane_painter.dart`에서 import (이동하지 않음)
 - `ArcSectorClipper` 수정: 각도가 정확히 2π(60분)면 arcTo 시작·끝점이 같아 빈 경로가 되어 줄무늬가 전부 사라짐 → 2π 이상이면 전체 영역 반환. school의 60분 노란 점선 소실도 같이 해결 (계획 수립 중 발견)
 - `skin_registry.dart` 맨 끝 등록, `pubspec.yaml` assets에 `assets/img/christmas/` 추가

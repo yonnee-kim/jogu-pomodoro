@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:joguman_pomodoro/skins/christmas/christmas_dial_background.dart';
@@ -47,6 +49,22 @@ void main() {
     testWidgets('남은 시간 0이면 0분 줄무늬 숨김 (별 팔 사이로 삐져나오지 않게)', (tester) async {
       await _pump(tester, angle: 0);
       expect(_assetNames(tester, find.byType(Image)), isNot(contains(_zeroStripe)));
+    });
+
+    testWidgets('25분 타이머를 끝까지 돌린 각도 잔차에서도 0분 줄무늬 숨김', (tester) async {
+      // DataProvider는 매초 angle -= pi / 1800 을 누적해 종료 시 0이 아닌 잔차가 남는다.
+      var angle = 25 * (2 * pi / 60);
+      for (var i = 0; i < 25 * 60; i++) {
+        angle -= pi / 1800;
+      }
+      expect(angle, isNot(0)); // 잔차가 실제로 남는 경우인지 확인
+      await _pump(tester, angle: angle);
+      expect(_assetNames(tester, find.byType(Image)), isNot(contains(_zeroStripe)));
+    });
+
+    testWidgets('1초 남으면 0분 줄무늬 표시', (tester) async {
+      await _pump(tester, angle: pi / 1800);
+      expect(_assetNames(tester, find.byType(Image)), contains(_zeroStripe));
     });
 
     testWidgets('모든 레이어 폭 = dialSize', (tester) async {
