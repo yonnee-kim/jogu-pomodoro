@@ -5,8 +5,8 @@ import 'package:joguman_pomodoro/skins/skin_registry.dart';
 
 void main() {
   group('skinConfigs 리스트 검증', () {
-    test('3개 스킨 존재 (apple, wash, school)', () {
-      expect(skinConfigs.length, 3);
+    test('4개 스킨 존재 (apple, wash, school, christmas)', () {
+      expect(skinConfigs.length, 4);
     });
 
     test('각 스킨의 id가 고유함', () {

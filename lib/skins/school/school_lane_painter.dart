@@ -23,6 +23,8 @@ class ArcSectorClipper extends CustomClipper<Path> {
     final path = Path();
 
     if (angle <= 0) return path;
+    // 2π(60분)는 arcTo 시작점과 끝점이 같아 빈 경로가 되므로 전체 영역을 직접 반환한다.
+    if (angle >= 2 * pi) return path..addRect(Offset.zero & size);
 
     path.moveTo(center.dx, center.dy);
     path.lineTo(center.dx, 0); // 12시 방향

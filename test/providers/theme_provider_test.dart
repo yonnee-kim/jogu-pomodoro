@@ -49,6 +49,11 @@ void main() {
       expect(provider.themeIndex, 2 % skinConfigs.length);
     });
 
+    test('마지막 스킨(christmas) 인덱스가 저장돼 있으면 재시작 후 복원', () async {
+      await Hive.box('themeBox').put('themeIndex', skinConfigs.length - 1);
+      expect(ThemeProvider().currentSkin.id, 'christmas');
+    });
+
     test('addThemeIndex()가 마지막 인덱스에서 0으로 순환', () async {
       final provider = ThemeProvider();
 

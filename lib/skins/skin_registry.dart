@@ -3,12 +3,14 @@ import 'package:joguman_pomodoro/models/skin_config.dart';
 import 'package:joguman_pomodoro/skins/apple/apple_skin.dart';
 import 'package:joguman_pomodoro/skins/wash/wash_skin.dart';
 import 'package:joguman_pomodoro/skins/school/school_skin.dart';
+import 'package:joguman_pomodoro/skins/christmas/christmas_skin.dart';
 
 /// 새 스킨 추가: lib/skins/<id>/ 디렉토리 생성 → 여기에 import + 등록
 final List<SkinConfig> skinConfigs = [
   appleSkinConfig,
   washSkinConfig,
   schoolSkinConfig,
+  christmasSkinConfig,
 ];
 
 /// 모든 스킨에서 공유하는 에셋 경로
