@@ -33,7 +33,7 @@ Three providers initialized via `MultiProvider` in `main.dart`:
 Skins are declarative configs, not subclasses:
 
 - **`lib/models/skin_config.dart`** — `SkinConfig`: colors, dial/clock-hand assets, `motionWidgetBuilder` (center character animation), per-skin button assets, asset lists for precaching (`precacheImagePaths`, `prefetchGifPaths`), and optional builder hooks (`backgroundBuilder`, `timerPainterBuilder`, `dialOverlayBuilder`, `dialBackgroundBuilder`, `timerOverlayBuilder`).
-- **`lib/skins/skin_registry.dart`** — `skinConfigs` list (currently apple, wash, school) plus `sharedImagePaths` used by every skin.
+- **`lib/skins/skin_registry.dart`** — `skinConfigs` list (currently apple, wash, school, christmas) plus `sharedImagePaths` used by every skin.
 - **Adding a skin**: create `lib/skins/<id>/` with a `<id>_skin.dart` exporting a `SkinConfig` → import + register it in `skin_registry.dart` → add its asset folder(s) to the `assets:` section of `pubspec.yaml`.
 - **Logic/widget separation**: pure functions live in `*_logic.dart` (e.g. `apple_motion_logic.dart` maps timer progress at 1/3 and 2/3 milestones to GIF paths) so they are unit-testable without widget tests.
 - Rendering styles differ per skin: apple/wash animate GIFs (via `MyGif`/`gif_view`); school draws with `CustomPainter`s (`school_lane_painter.dart`) and a static background widget.
