@@ -19,6 +19,7 @@ List<String> _assetNames(WidgetTester tester, Finder finder) => tester
     .toList();
 
 const _zeroStripe = 'assets/img/christmas/stripe_zero.png';
+const _ring = 'assets/img/christmas/ring.png';
 
 void main() {
   group('ChristmasDialBackground', () {
@@ -67,11 +68,28 @@ void main() {
       expect(_assetNames(tester, find.byType(Image)), contains(_zeroStripe));
     });
 
-    testWidgets('모든 레이어 폭 = dialSize', (tester) async {
+    testWidgets('링을 뺀 레이어 폭 = dialSize', (tester) async {
       await _pump(tester);
       for (final i in tester.widgetList<Image>(find.byType(Image))) {
+        if ((i.image as AssetImage).assetName == _ring) continue;
         expect(i.width, 300);
       }
+    });
+
+    testWidgets('링은 외곽선이 잘리지 않게 900/880 캔버스 크기 그대로 그려진다', (tester) async {
+      await _pump(tester);
+      final ring = find.image(const AssetImage(_ring));
+      expect(tester.getSize(ring).width, closeTo(300 * 900 / 880, 0.001));
+      // 다이얼 영역 밖으로 나온 링 외곽선을 잘라내지 않는다.
+      final stack = tester.widget<Stack>(
+          find.descendant(of: find.byType(ChristmasDialBackground), matching: find.byType(Stack)).first);
+      expect(stack.clipBehavior, Clip.none);
+    });
+
+    testWidgets('링은 다른 레이어와 중심이 같다', (tester) async {
+      await _pump(tester);
+      expect(tester.getCenter(find.image(const AssetImage(_ring))),
+          tester.getCenter(find.image(const AssetImage('assets/img/christmas/stripes.png'))));
     });
   });
 }
