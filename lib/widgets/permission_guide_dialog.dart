@@ -24,23 +24,12 @@ Future<bool> showPermissionGuideDialog(
   return result ?? false;
 }
 
-/// 앱에 테마가 없어 Material 3 기본 primary(보라)가 버튼에 칠해지므로 iOS 기본 파란색을 직접 지정한다.
 Widget _action(BuildContext context, String label, VoidCallback onPressed, {bool isDefault = false}) {
-  final blue = CupertinoDynamicColor.resolve(CupertinoColors.systemBlue, context);
   switch (Theme.of(context).platform) {
     case TargetPlatform.iOS:
     case TargetPlatform.macOS:
-      return CupertinoDialogAction(
-        isDefaultAction: isDefault,
-        textStyle: TextStyle(color: blue),
-        onPressed: onPressed,
-        child: Text(label),
-      );
+      return CupertinoDialogAction(isDefaultAction: isDefault, onPressed: onPressed, child: Text(label));
     default:
-      return TextButton(
-        style: TextButton.styleFrom(foregroundColor: blue),
-        onPressed: onPressed,
-        child: Text(label),
-      );
+      return TextButton(onPressed: onPressed, child: Text(label));
   }
 }

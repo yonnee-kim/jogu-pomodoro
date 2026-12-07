@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:joguman_pomodoro/app_theme.dart';
 import 'package:joguman_pomodoro/widgets/permission_guide_dialog.dart';
 import 'package:joguman_pomodoro/widgets/permission_guide_logic.dart';
 
@@ -12,8 +13,7 @@ Future<void> _pumpOpener(
   TargetPlatform? platform,
 }) async {
   await tester.pumpWidget(MaterialApp(
-    // 앱처럼 테마를 따로 지정하지 않는다 (Material 3 기본 primary = 보라).
-    theme: ThemeData(platform: platform),
+    theme: appTheme.copyWith(platform: platform),
     home: Builder(
       builder: (context) => TextButton(
         onPressed: () async =>
@@ -59,7 +59,7 @@ void main() {
     });
 
     for (final platform in [TargetPlatform.iOS, TargetPlatform.android]) {
-      testWidgets('버튼 글자색은 앱 테마(보라)가 아니라 iOS 기본 파란색 (${platform.name})', (tester) async {
+      testWidgets('버튼 글자색은 앱 테마의 iOS 기본 파란색 (${platform.name})', (tester) async {
         await _pumpOpener(tester,
             kind: PermissionGuideKind.alarmKit, languageCode: 'ko', onResult: (_) {}, platform: platform);
         for (final label in ['설정 열기', '닫기']) {

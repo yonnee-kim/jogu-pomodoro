@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:joguman_pomodoro/app_theme.dart';
 import 'package:joguman_pomodoro/providers/angle_provider.dart';
 import 'package:joguman_pomodoro/providers/data_provider.dart';
 import 'package:joguman_pomodoro/providers/theme_provider.dart';
@@ -89,6 +90,7 @@ class MyApp extends StatelessWidget {
             initialRoute: '/',
             scrollBehavior: AppScrollBehavior(),
             title: '조구만 뽀모도로',
+            theme: appTheme,
             home: const HomeScreen(),
           );
         }),
