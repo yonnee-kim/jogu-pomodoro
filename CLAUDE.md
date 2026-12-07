@@ -16,7 +16,12 @@ flutter test test/skins/skin_registry_test.dart  # Run a single test file
 flutter run                                  # Run on connected device/emulator
 flutter build apk                            # Build Android APK
 flutter build ios                            # Build iOS app
+make ios-release                             # Release: pubspec +N bump → archive → copy to Xcode Organizer → upload to App Store Connect
+make android-aab                             # Release: pubspec +N bump → signed AAB (needs android/key.properties)
+make ios-release android-aab                 # Both with one bump (same build number on both stores)
 ```
+
+Release builds bump only the build number; edit the marketing version in `pubspec.yaml` by hand. Commit the bumped `pubspec.yaml` after uploading. Store copy (review notes, release notes) lives in `_docs/app_store_review_notes.md`.
 
 ## Architecture
 
