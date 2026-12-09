@@ -176,7 +176,7 @@ What's new
 - 2026-08-16 · **1.0.7+20 심사 제출(both)** · `_docs/version-update-note/1.0.7+20.md` 담당자 공유 메시지 기준. 태그 없음
 - 2026-12-07 · **1.0.8+21 TestFlight 업로드(iOS)** · 14:40 메인 클론 `fd8d9fb`(+ pubspec 1.0.8, Flutter 3.50.1 pub get으로 바뀐 pubspec.lock)에서 `make ios-release`, Xcode 27.2. 아카이브 Info.plist에 UIApplicationSceneManifest·MinimumOSVersion 15.0 확인. 업로드 경고: LiveActivityExtension의 CFBundleVersion `1`·CFBundleShortVersionString `1.0`이 앱(21·1.0.8)과 다름. 같은 날 main에 합친 Android 빌드 도구 업그레이드(`f19a904`)는 iOS 바이너리와 무관
 - 2026-12-09 · **1.0.8+21 ASC 저장(iOS, 심사 미제출)** · API(`~/.config/joguman/store-api/asc.py`)로 버전 1.0.8 생성, 이 문서의 새로운 기능 5개 언어·심사 메모 입력, 빌드 21 연결(수출 규정 `usesNonExemptEncryption` false). 출시 방식 AFTER_APPROVAL(1.0.7과 같음), 심사 연락처는 이전 버전 값. 다시 읽어 문서와 일치 확인
-- 2026-12-09 · **1.0.8 Play 프로덕션 초안 저장(Android, 번들 없음)** · API(`play.py` impersonate)로 출시 노트 5개 언어만 든 초안 저장, 게시 중인 1.0.7(20)은 그대로. AAB는 키스토어가 있는 맥에서 `flutter build appbundle --release`(iOS와 같은 21 유지, `make android-aab`는 22로 올림) 후 Console > 프로덕션 > 1.0.8 초안에 추가. 이 앱은 커밋이 자동 검토 설정이라 API의 `changesNotSentForReview`가 거부된다(초안은 출시 시작 전까지 검토 대상 아님). 프로덕션 1.0.7이 API 35 타겟이라 Play 정책 경고(업데이트 차단)가 떠 있고, 1.0.8은 targetSdk 36(Flutter 3.50.1 기본값)이라 게시하면 해소
+- 2026-12-09 · **1.0.8+21 Play 프로덕션 초안 저장(Android, 검토 미전송)** · API(`play.py` impersonate)로 출시 노트 5개 언어 초안 저장, 게시 중인 1.0.7(20)은 그대로. 같은 날 업로드 키스토어를 이 맥으로 옮겨 `flutter build appbundle --release`(iOS와 같은 21 유지, `make android-aab`는 22로 올림)로 AAB 21을 만들고 API로 이 초안에 붙였다(서명 SHA1 `FD:20:2A:…:11:75`). 출시 시작·검토 전송은 사람이. 이 앱은 커밋이 자동 검토 설정이라 API의 `changesNotSentForReview`가 거부된다(초안은 출시 시작 전까지 검토 대상 아님). 프로덕션 1.0.7이 API 35 타겟이라 Play 정책 경고(업데이트 차단)가 떠 있고, 1.0.8은 targetSdk 36(Flutter 3.50.1 기본값)이라 게시하면 해소
 
 ---
 
